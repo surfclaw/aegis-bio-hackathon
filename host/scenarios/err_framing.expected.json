@@ -1,0 +1,19 @@
+{
+  "name": "err_framing",
+  "kind": "xfer_badstop",
+  "txn_id": 12289,
+  "magic": 165,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 1,
+  "payload": "41424344",
+  "rx": "474f4f44",
+  "bad_index": 3,
+  "expect_status": 8,
+  "expect_done": 3,
+  "expect_rx": "474f4f00",
+  "ready_cycle": 22638,
+  "rx_start": 27638,
+  "fifo_words": 4,
+  "result_words": 2
+}

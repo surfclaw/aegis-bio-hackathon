@@ -1,0 +1,19 @@
+{
+  "name": "rx_timeout",
+  "kind": "xfer_rx_timeout",
+  "txn_id": 20481,
+  "magic": 165,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 1,
+  "payload": "41424344",
+  "rx": "",
+  "timeout_override": 2000,
+  "expect_status": 7,
+  "expect_done": 0,
+  "expect_rx": null,
+  "ready_cycle": 0,
+  "rx_start": 5000,
+  "fifo_words": 4,
+  "result_words": 2
+}

@@ -1,0 +1,4 @@
+139c139
+<             push_fifo2((txn_id << 16) | (AEGIS_ST_OK << 8));
+---
+>             (void)pop_fifo0(); push_fifo2((txn_id << 16) | (AEGIS_ST_OK << 8));

@@ -1,0 +1,31 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "poke",
+      "name": "sfr_event_set",
+      "value": "0x100"
+    },
+    {
+      "cmd": "run",
+      "cycles": 200
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_event_status"
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_event_clr",
+      "value": "0x100"
+    },
+    {
+      "cmd": "run",
+      "cycles": 200
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_event_status"
+    }
+  ]
+}

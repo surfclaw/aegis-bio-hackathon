@@ -1,0 +1,44 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 0,
+      "bin": "sw/aegis12_uart/aegis12_uart.bin"
+    },
+    {
+      "cmd": "load",
+      "core": 1,
+      "bin": "sw/aegis12_spi/aegis12_spi.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 0,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "clock",
+      "core": 1,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_config",
+      "value": "0x000"
+    },
+    {
+      "cmd": "start",
+      "cores": [0, 1],
+      "restart": true,
+      "clkdiv_restart": true
+    },
+    {
+      "cmd": "serve",
+      "port": 5555,
+      "wait_for_client": true,
+      "mode": "driven"
+    }
+  ]
+}

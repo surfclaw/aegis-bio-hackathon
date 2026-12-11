@@ -1,0 +1,35 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "fifo_write",
+      "bank": 2,
+      "data": [
+        4096,
+        4097,
+        4098,
+        4099,
+        4100,
+        4101,
+        4102,
+        4103,
+        4104,
+        4105,
+        4106,
+        4107
+      ]
+    },
+    {
+      "cmd": "run",
+      "cycles": 2000
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_flevel"
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 2
+    }
+  ]
+}

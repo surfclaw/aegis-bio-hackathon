@@ -1,0 +1,10 @@
+AEGIS-BIO
+Copyright 2026 The AEGIS-BIO Authors
+
+This product includes unmodified files from the following projects, each
+under the Apache License, Version 2.0:
+
+- Pavona (https://github.com/pavona/pavona), in rtl/p5_9/third_party/pavona/,
+  with its own LICENSE and NOTICE files in that directory.
+- bio-sim (https://github.com/baochip/bio-sim), the files listed in
+  THIRD_PARTY_NOTICES.md; licence text in LICENSES/bio-sim-LICENSE.

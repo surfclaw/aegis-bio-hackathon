@@ -1,0 +1,17 @@
+{
+  "name": "reject_len17",
+  "kind": "reject",
+  "txn_id": 8194,
+  "magic": 165,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 1,
+  "payload": "5858585858585858585858585858585858",
+  "expect_status": 5,
+  "expect_done": 0,
+  "expect_rx": null,
+  "ready_cycle": 0,
+  "rx_start": null,
+  "fifo_words": 3,
+  "result_words": 1
+}

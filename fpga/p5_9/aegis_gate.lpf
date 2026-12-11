@@ -1,0 +1,3 @@
+# Block-level constraints: clock only. No board pinout is defined; nextpnr
+# places the 318 I/O bits freely (--lpf-allow-unconstrained).
+FREQUENCY PORT "clk_i" 100 MHZ;

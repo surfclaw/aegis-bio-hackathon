@@ -1,0 +1,18 @@
+{
+  "name": "boundary_16",
+  "kind": "xfer",
+  "txn_id": 4098,
+  "magic": 165,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 1,
+  "payload": "30313233343536373839414243444546",
+  "rx": "46454443424139383736353433323130",
+  "expect_status": 0,
+  "expect_done": 16,
+  "expect_rx": "46454443424139383736353433323130",
+  "ready_cycle": 89512,
+  "rx_start": 94512,
+  "fifo_words": 7,
+  "result_words": 5
+}

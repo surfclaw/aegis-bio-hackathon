@@ -1,0 +1,19 @@
+(executable
+ (name sim_policy)
+ (modules aegis_policy sim_policy)
+ (libraries hardcaml))
+
+(executable
+ (name emit_verilog)
+ (modules aegis_policy emit_verilog)
+ (libraries hardcaml))
+
+(executable
+ (name emit_recovery)
+ (modules aegis_recovery emit_recovery)
+ (libraries hardcaml))
+
+(executable
+ (name sim_recovery)
+ (modules aegis_recovery sim_recovery)
+ (libraries hardcaml))

@@ -1,0 +1,35 @@
+# Sequential equivalence of RTL and a gate-level netlist of aegis_gate as a
+# miter: same inputs, all outputs compared every cycle once both copies have
+# been held in reset for 4 cycles. ${NETLIST}/${CELLS} set by tools/p5_9/miter.sh.
+[tasks]
+bmc
+pdr
+
+[options]
+bmc: mode bmc
+bmc: depth 60
+pdr: mode prove
+timeout 3600
+
+[engines]
+bmc: smtbmc yices
+pdr: abc pdr
+
+[script]
+read_slang -DSYNTHESIS -I ${ROOT}/rtl/p5_9/third_party/pavona --top aegis_gate ${RTL}
+prep -top aegis_gate
+flatten
+rename aegis_gate gold
+design -stash gold
+${CELLS}
+read_verilog ${NETLIST}
+prep -top aegis_gate
+flatten
+rename aegis_gate gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+read_verilog -sv -formal ${ROOT}/formal/p5_9/miter_top.sv
+prep -top miter_top
+flatten
+async2sync

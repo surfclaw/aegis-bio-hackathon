@@ -1,0 +1,11 @@
+--- a/rtl/bio_bdma.sv
++++ b/rtl/bio_bdma.sv
+@@ -1849,7 +1849,7 @@
+             end
+             always_ff @(posedge aclk) begin
+                 if (en_sync[j] == 0) begin
+-                    core_clk_count[j] <= '0;
++                    core_clk_count[j] <= 30'd1069741824; // AEGIS P5.13 test model: 2^30 - 4,000,000
+                 end else begin
+                     core_clk_count[j] <= core_clk_count[j] + 30'h1;
+                 end

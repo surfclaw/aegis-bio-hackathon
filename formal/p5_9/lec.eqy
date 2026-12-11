@@ -1,0 +1,19 @@
+# RTL (gold) against a gate-level netlist of aegis_gate (gate).
+# ${NETLIST} and ${CELLS} are substituted by tools/p5_9/lec.sh.
+[gold]
+read_slang -DSYNTHESIS -I rtl/p5_9/third_party/pavona --top aegis_gate -f rtl/p5_9/files.f
+prep -top aegis_gate
+async2sync
+memory_map
+
+[gate]
+${CELLS}
+read_verilog ${NETLIST}
+prep -top aegis_gate
+flatten
+async2sync
+
+[strategy sby]
+use sby
+depth 4
+engine smtbmc yices

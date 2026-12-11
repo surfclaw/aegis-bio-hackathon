@@ -1,0 +1,34 @@
+{
+  "fclk_mhz": 70,
+  "trace": {
+    "file": "build/v12-event-trace/E1-host.fst"
+  },
+  "commands": [
+    {
+      "cmd": "poke",
+      "name": "sfr_event_set",
+      "value": "0x100"
+    },
+    {
+      "cmd": "run",
+      "cycles": 200
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_event_status"
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_event_clr",
+      "value": "0x100"
+    },
+    {
+      "cmd": "run",
+      "cycles": 200
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_event_status"
+    }
+  ]
+}

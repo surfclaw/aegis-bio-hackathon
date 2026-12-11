@@ -1,0 +1,53 @@
+[tasks]
+bmc_uart  bmc  uart
+bmc_spi   bmc  spi
+cover_uart cover uart
+cover_spi  cover spi
+prove_uart prove uart
+prove_spi  prove spi
+pdr_uart  pdr  uart
+pdr_spi   pdr  spi
+
+[options]
+bmc: mode bmc
+bmc: depth 40
+cover: mode cover
+cover: depth 40
+prove: mode prove
+prove: depth 12
+pdr: mode prove
+timeout 1800
+
+[engines]
+bmc: smtbmc yices
+cover: smtbmc yices
+prove: smtbmc yices
+pdr: abc pdr
+
+[script]
+uart: read_slang -DSYNTHESIS -I . --top gate_props -G Spi=0 prim_util_pkg.sv prim_mubi_pkg.sv prim_count_pkg.sv prim_flop.sv prim_buf.sv prim_count.sv prim_fifo_sync_cnt.sv prim_fifo_sync.sv aegis_recovery_uart.v aegis_recovery_spi.v aegis_gate_chan.sv policy_fsm.v gate_props.sv
+spi: read_slang -DSYNTHESIS -I . --top gate_props -G Spi=1 prim_util_pkg.sv prim_mubi_pkg.sv prim_count_pkg.sv prim_flop.sv prim_buf.sv prim_count.sv prim_fifo_sync_cnt.sv prim_fifo_sync.sv aegis_recovery_uart.v aegis_recovery_spi.v aegis_gate_chan.sv policy_fsm.v gate_props.sv
+prep -top gate_props
+async2sync
+
+[files]
+rtl/p5_9/third_party/pavona/prim_util_pkg.sv
+rtl/p5_9/third_party/pavona/prim_mubi_pkg.sv
+rtl/p5_9/third_party/pavona/prim_count_pkg.sv
+rtl/p5_9/third_party/pavona/prim_flop.sv
+rtl/p5_9/third_party/pavona/prim_buf.sv
+rtl/p5_9/third_party/pavona/prim_count.sv
+rtl/p5_9/third_party/pavona/prim_fifo_sync_cnt.sv
+rtl/p5_9/third_party/pavona/prim_fifo_sync.sv
+rtl/p5_9/third_party/pavona/prim_assert.sv
+rtl/p5_9/third_party/pavona/prim_assert_dummy_macros.svh
+rtl/p5_9/third_party/pavona/prim_assert_yosys_macros.svh
+rtl/p5_9/third_party/pavona/prim_assert_standard_macros.svh
+rtl/p5_9/third_party/pavona/prim_assert_sec_cm.svh
+rtl/p5_9/third_party/pavona/prim_fifo_assert.svh
+rtl/p5_9/third_party/pavona/prim_flop_macros.sv
+rtl/p5_9/aegis_recovery_uart.v
+rtl/p5_9/aegis_recovery_spi.v
+${CHAN}
+rtl-ref/policy_fsm.v
+formal/p5_9/gate_props.sv

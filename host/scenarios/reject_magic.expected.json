@@ -1,0 +1,17 @@
+{
+  "name": "reject_magic",
+  "kind": "reject",
+  "txn_id": 8193,
+  "magic": 164,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 1,
+  "payload": "4e4f5045",
+  "expect_status": 1,
+  "expect_done": 0,
+  "expect_rx": null,
+  "ready_cycle": 0,
+  "rx_start": null,
+  "fifo_words": 3,
+  "result_words": 1
+}

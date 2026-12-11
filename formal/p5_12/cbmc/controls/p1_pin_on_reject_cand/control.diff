@@ -1,0 +1,4 @@
+125c125
+<             discard_payload(npay);
+---
+>             discard_payload(npay); pin_low(CS_MASK);

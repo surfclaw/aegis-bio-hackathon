@@ -1,0 +1,41 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 0,
+      "bin": "sw/p5_evprobe/p5_evprobe.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 0,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_config",
+      "value": "0x000"
+    },
+    {
+      "cmd": "start",
+      "cores": [
+        0
+      ],
+      "restart": true,
+      "clkdiv_restart": true
+    },
+    {
+      "cmd": "run",
+      "cycles": 5000
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_event_status"
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 0
+    }
+  ]
+}

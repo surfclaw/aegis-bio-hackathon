@@ -1,0 +1,198 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 0,
+      "bin": "sw/aegis_uart/aegis_uart.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 0,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_config",
+      "value": "0x000"
+    },
+    {
+      "cmd": "start",
+      "cores": [
+        0
+      ],
+      "restart": true,
+      "clkdiv_restart": true
+    },
+    {
+      "cmd": "fifo_write",
+      "bank": 0,
+      "data": [
+        2769289216,
+        805371908,
+        1000000,
+        1145258561
+      ]
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 20
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 18
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 17
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_in",
+      "bit": 19
+    },
+    {
+      "cmd": "inject",
+      "events": [
+        {
+          "cycle": 0,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 27638,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 28198,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 29878,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 31558,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 32118,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 32678,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 33238,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 33798,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 36038,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 37158,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 37718,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 38278,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 38838,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 39398,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 41638,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 42758,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 43318,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 43878,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 44438,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 46118,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 46678,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 48358,
+          "pin": 19,
+          "value": 1
+        },
+        {
+          "cycle": 48918,
+          "pin": 19,
+          "value": 0
+        },
+        {
+          "cycle": 50038,
+          "pin": 19,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "cmd": "run",
+      "cycles": 141158,
+      "stop_on_trap": true
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 0
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 0,
+      "bin": "sw/aegis_uart/aegis_uart.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 0,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_config",
+      "value": "0x000"
+    },
+    {
+      "cmd": "start",
+      "cores": [
+        0
+      ],
+      "restart": true,
+      "clkdiv_restart": true
+    },
+    {
+      "cmd": "fifo_write",
+      "bank": 0,
+      "data": [
+        2752512000,
+        536936448,
+        1000000
+      ]
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 20
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 18
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 17
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_in",
+      "bit": 19
+    },
+    {
+      "cmd": "run",
+      "cycles": 80000,
+      "stop_on_trap": true
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "test": "T8",
+  "verdict": "PASS",
+  "command": "python3 host/v12/run_v12.py --only T8 --output-root build/t8",
+  "what": "UART and SPI workers concurrently, 300 requests per worker, run twice; outputs checked against the Python model and the wire decoders",
+  "transcript_sha256": [
+    "0b85fa00f61623367684ca9fd296b0b4d2a9aceb2e2b4692a5ffb99ffd0520c9",
+    "0b85fa00f61623367684ca9fd296b0b4d2a9aceb2e2b4692a5ffb99ffd0520c9"
+  ],
+  "transcript_bytes": 5960361,
+  "wall_seconds": 1436.889,
+  "bio_sim_pin": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+  "scope": "BIO simulator only. The simulator image is rebuilt locally from the pinned source and the listed patch; its image id is not compared.",
+  "inputs_sha256": {
+    "configs/v12_uart_spi.jsonc": "8e39354eb89dd17245c332ba346d2f1581b4c370886f87b03a9e22e47f3979d8",
+    "host/aegis_const.py": "358c588da562c295d1d3e8e27e1dcbff989d2ec284dae49e8daa4685fd5dad01",
+    "host/diff_policy.py": "de5ecb0b90a1e50116433b9178651421fe295a3e02ec3a36666c053be078d60b",
+    "host/gen_mc_scenarios.py": "47e2afaef237dbdfd630bb90c58ca4e8fae6739b0960019acd91effdfe161cca",
+    "host/gen_scenarios.py": "b7255493bf75e3f4f7e0efac2be42eeb47c631514c0d224e1581c87398a040b5",
+    "host/gen_spi_scenarios.py": "fbf6c9d949ca81d9c2bb7e931c7c305154a216ea8aac8e76c664d36f2e4028cb",
+    "host/policy_model.py": "a3e26e9412618ced4ceee0d8df8e3e3f214d3f08f484573ec93bd70ca2b3c172",
+    "host/spi_codec.py": "bd191380ebd3e617c1432ce4d5fe444aa027ede26f3f6751e0c349ef3e65d09b",
+    "host/uart_codec.py": "558d33ccad8fcc7fab2096453c309d4eaa9a7070654637c28bf2989463b9f017",
+    "host/v12/driver.py": "f6ffe3d7f6d2e3b18108dfd92e7b2db7109a27dc520187e4e1981aee5d529d7b",
+    "host/v12/model.py": "e82ea9d59afa7901328eb67390b9654333ff8643776ff98c33ea87a38de340d5",
+    "host/v12/run_v12.py": "e818ef669ba4c79480ee68a9ad1204570072fa7d9acc934f3d1bd02640cf6145",
+    "spec/transaction_spec_v1_2.json": "26d4e09fc8bbd02e8dc7f4be53367a7433875b5d09cc210073e1a363e77d42aa",
+    "sw/aegis12_spi/aegis12_spi.bin": "752a012c41846c210c93377d6d18fa3dcfebc149714b1b6f18128c6c91b94d2b",
+    "sw/aegis12_spi/main.c": "be768b06e89b5fe630200af82bbf2f1334d511816bc5263ee850466047304488",
+    "sw/aegis12_uart/aegis12_uart.bin": "84260893f82634aab99cb6d6092a5e450e6dff1ba50a9d4cfc92767634b27728",
+    "sw/aegis12_uart/main.c": "ec75b4ecc7602e635b77b2bc6e8a583927dcef1f8f405ca4b459ef67a53be0e1",
+    "tools/bio-sim-patch/0001-driven-apb-ops.patch": "279f5f18b54e345f75c1429ee09ec97d0e91995c3d00d98d35254d18980f5c51",
+    "tools/build_sim_p5.sh": "57365b20ebbc8acaedaa9c1e990d899df982e250895c11c1753309ee37348615"
+  }
+}

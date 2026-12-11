@@ -1,0 +1,64 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 2,
+      "bin": "sw/aegis12_s0_fifo_probe/aegis12_s0_fifo_probe.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 2,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "fifo_event",
+      "fifo": 0,
+      "slot": 0,
+      "level": 0,
+      "less_than": false,
+      "greater_than": true,
+      "equal_to": false
+    },
+    {
+      "cmd": "start",
+      "cores": [
+        2
+      ],
+      "restart": true,
+      "clkdiv_restart": true
+    },
+    {
+      "cmd": "run",
+      "cycles": 5000
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 2
+    },
+    {
+      "cmd": "fifo_write",
+      "bank": 0,
+      "data": [
+        "0x00000001"
+      ]
+    },
+    {
+      "cmd": "run",
+      "cycles": 5000
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 2
+    },
+    {
+      "cmd": "peek",
+      "name": "sfr_event_status"
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 0
+    }
+  ]
+}

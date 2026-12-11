@@ -1,0 +1,17 @@
+{
+  "name": "spi_reject_len17",
+  "kind": "reject",
+  "txn_id": 8451,
+  "magic": 165,
+  "proto": 1,
+  "endpoint": 1,
+  "op": 3,
+  "payload": "",
+  "length_override": 17,
+  "expect_status": 5,
+  "expect_done": 0,
+  "expect_rx": null,
+  "sck_pairs": [],
+  "run_cycles": 120000,
+  "result_words": 6
+}

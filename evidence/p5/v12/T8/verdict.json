@@ -1,0 +1,88 @@
+{
+  "test": "T8",
+  "verdict": "PASS",
+  "expected": "model-predicted outputs, transaction correspondence, ordering, and independent wire decode",
+  "observed": {
+    "runs": [
+      {
+        "transactions_per_worker": {
+          "UART": 300,
+          "SPI": 300
+        },
+        "categories": {
+          "UART": {
+            "ping": 24,
+            "valid": 180,
+            "reject": 60,
+            "cancel": 24,
+            "rx_timeout": 12
+          },
+          "SPI": {
+            "valid": 180,
+            "reject": 60,
+            "ping": 24,
+            "cancel": 24,
+            "bad_timeout": 12
+          }
+        },
+        "wire_decodes": 420,
+        "per_bank_order": {
+          "UART": [
+            1,
+            300
+          ],
+          "SPI": [
+            1,
+            300
+          ]
+        }
+      },
+      {
+        "transactions_per_worker": {
+          "UART": 300,
+          "SPI": 300
+        },
+        "categories": {
+          "UART": {
+            "ping": 24,
+            "valid": 180,
+            "reject": 60,
+            "cancel": 24,
+            "rx_timeout": 12
+          },
+          "SPI": {
+            "valid": 180,
+            "reject": 60,
+            "ping": 24,
+            "cancel": 24,
+            "bad_timeout": 12
+          }
+        },
+        "wire_decodes": 420,
+        "per_bank_order": {
+          "UART": [
+            1,
+            300
+          ],
+          "SPI": [
+            1,
+            300
+          ]
+        }
+      }
+    ],
+    "transcript_bytes": 5932816,
+    "sha256": [
+      "33bc025c4f7afcc4461a18c7b671bc4c22ab20c97b6b8f74e89e4e3af549ff75",
+      "33bc025c4f7afcc4461a18c7b671bc4c22ab20c97b6b8f74e89e4e3af549ff75"
+    ],
+    "wall_seconds": 1548.64
+  },
+  "wall_seconds": 1548.64,
+  "transcript": "evidence/p5/v12/T8/run1/transcript.log",
+  "simulator_log": "evidence/p5/v12/T8/simulator.log",
+  "transcripts": [
+    "evidence/p5/v12/T8/run1/transcript.log",
+    "evidence/p5/v12/T8/run2/transcript.log"
+  ]
+}

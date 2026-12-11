@@ -1,0 +1,736 @@
+{
+  "fclk_mhz": 70,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 0,
+      "bin": "sw/aegis_spi/aegis_spi.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 0,
+      "style": "int",
+      "freq_hz": 7000000
+    },
+    {
+      "cmd": "poke",
+      "name": "sfr_config",
+      "value": "0x000"
+    },
+    {
+      "cmd": "start",
+      "cores": [
+        0
+      ],
+      "restart": true,
+      "clkdiv_restart": true
+    },
+    {
+      "cmd": "fifo_write",
+      "bank": 0,
+      "data": [
+        2771456000,
+        285343760,
+        1000000,
+        858927408,
+        926299444,
+        1111570744,
+        1178944579
+      ]
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 21
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 24
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 18
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 17
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 22
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_in",
+      "bit": 23
+    },
+    {
+      "cmd": "inject",
+      "events": [
+        {
+          "cycle": 0,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 415,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 931,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 1543,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 2124,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 2737,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 3349,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 3961,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 4541,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 5153,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 5919,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 6499,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 7112,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 7725,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 8305,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 8917,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 9529,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 10110,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 10876,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 11488,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 12069,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 12682,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 13294,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 13906,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 14487,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 15099,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 15865,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 16445,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 17058,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 17671,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 18251,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 18863,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 19476,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 20057,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 20835,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 21447,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 22036,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 22641,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 23253,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 23866,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 24446,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 25058,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 25824,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 26404,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 27017,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 27630,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 28210,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 28823,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 29435,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 30036,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 30782,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 31394,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 32007,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 32588,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 33200,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 33813,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 34394,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 35006,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 35772,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 36352,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 36965,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 37578,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 38158,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 38771,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 39384,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 39997,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 40743,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 41355,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 41968,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 42549,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 43162,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 43774,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 44354,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 44966,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 45732,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 46312,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 46925,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 47538,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 48119,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 48731,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 49343,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 49956,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 50690,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 51303,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 51915,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 52495,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 53107,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 53719,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 54299,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 54912,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 55678,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 56259,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 56871,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 57483,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 58063,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 58675,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 59288,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 59900,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 60646,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 61259,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 61871,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 62451,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 63063,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 63675,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 64256,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 64869,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 65635,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 66216,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 66828,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 67440,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 68036,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 68633,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 69245,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 69857,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 70591,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 71204,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 71816,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 72396,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 73008,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 73621,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 74201,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 74814,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 75580,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 76161,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 76773,
+          "pin": 23,
+          "value": 1
+        },
+        {
+          "cycle": 77385,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 77997,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 78578,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 79191,
+          "pin": 23,
+          "value": 0
+        },
+        {
+          "cycle": 79803,
+          "pin": 23,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "cmd": "run",
+      "cycles": 140328,
+      "stop_on_trap": true
+    },
+    {
+      "cmd": "fifo_drain",
+      "bank": 0
+    }
+  ]
+}

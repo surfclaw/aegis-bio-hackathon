@@ -1,0 +1,2 @@
+# No board is selected, so no LOCATE lines: nextpnr chooses the 6 pins.
+FREQUENCY PORT "clk_i" 100.0 MHZ;

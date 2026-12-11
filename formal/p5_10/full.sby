@@ -1,0 +1,65 @@
+# P5.10 SymbiYosys tasks. Run through tools/p5_10/formal.sh (one fresh
+# directory per run). ${DEF} is SYNTHESIS (Pavona assertion macros expand to
+# nothing, as in P5.9) or YOSYS (Pavona's own Yosys assertion macros active).
+[tasks]
+chan_bmc_uart   chan bmc uart
+chan_bmc_spi    chan bmc spi
+chan_cover_uart chan cover uart d80
+chan_cover_spi  chan cover spi d80
+chan_pdr_uart   chan pdr uart
+chan_pdr_spi    chan pdr spi
+top_bmc_obs0    top bmc obs0
+top_bmc_obs1    top bmc obs1
+top_cover_obs0  top cover obs0 d40
+top_cover_obs1  top cover obs1 d40
+top_pdr_obs0    top pdr obs0
+top_pdr_obs1    top pdr obs1
+
+[options]
+bmc: mode bmc
+bmc: depth 40
+cover: mode cover
+d80: depth 80
+d40: depth 40
+pdr: mode prove
+timeout ${TIMEOUT}
+
+[engines]
+bmc: smtbmc yices
+cover: smtbmc yices
+pdr: abc pdr
+
+[script]
+uart: read_slang -D${DEF} -I . --top gate_props_full -G Spi=0 ${SRC} gate_props_full.sv
+spi:  read_slang -D${DEF} -I . --top gate_props_full -G Spi=1 ${SRC} gate_props_full.sv
+obs0: read_slang -D${DEF} -I . --top top_props -G Obs=0 ${SRC} top_props.sv
+obs1: read_slang -D${DEF} -I . --top top_props -G Obs=1 ${SRC} top_props.sv
+chan: prep -top gate_props_full
+top:  prep -top top_props
+async2sync
+
+[files]
+rtl/p5_9/third_party/pavona/prim_util_pkg.sv
+rtl/p5_9/third_party/pavona/prim_mubi_pkg.sv
+rtl/p5_9/third_party/pavona/prim_count_pkg.sv
+rtl/p5_9/third_party/pavona/prim_flop.sv
+rtl/p5_9/third_party/pavona/prim_buf.sv
+rtl/p5_9/third_party/pavona/prim_flop_2sync.sv
+rtl/p5_9/third_party/pavona/prim_rst_sync.sv
+rtl/p5_9/third_party/pavona/prim_count.sv
+rtl/p5_9/third_party/pavona/prim_fifo_sync_cnt.sv
+rtl/p5_9/third_party/pavona/prim_fifo_sync.sv
+rtl/p5_9/third_party/pavona/prim_assert.sv
+rtl/p5_9/third_party/pavona/prim_assert_dummy_macros.svh
+rtl/p5_9/third_party/pavona/prim_assert_yosys_macros.svh
+rtl/p5_9/third_party/pavona/prim_assert_standard_macros.svh
+rtl/p5_9/third_party/pavona/prim_assert_sec_cm.svh
+rtl/p5_9/third_party/pavona/prim_fifo_assert.svh
+rtl/p5_9/third_party/pavona/prim_flop_macros.sv
+rtl/p5_9/aegis_recovery_uart.v
+rtl/p5_9/aegis_recovery_spi.v
+${CHAN}
+rtl/p5_9/aegis_gate.sv
+rtl-ref/policy_fsm.v
+formal/p5_10/gate_props_full.sv
+formal/p5_10/top_props.sv

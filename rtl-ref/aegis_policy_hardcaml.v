@@ -1,0 +1,237 @@
+module aegis_policy (
+    w2,
+    w1,
+    w0,
+    status,
+    pin_en,
+    viol_len,
+    viol_timeout,
+    viol_proto,
+    viol_endpoint,
+    viol_code
+);
+
+    input [31:0] w2;
+    input [31:0] w1;
+    input [31:0] w0;
+    output [7:0] status;
+    output pin_en;
+    output viol_len;
+    output viol_timeout;
+    output viol_proto;
+    output viol_endpoint;
+    output viol_code;
+
+    /* signal declarations */
+    wire [7:0] _11 = 8'b00000110;
+    wire _114;
+    wire _117;
+    wire _118;
+    wire _119;
+    wire _120;
+    wire _121;
+    wire _122;
+    wire _123;
+    wire _124;
+    wire [7:0] _115 = 8'b00000000;
+    wire _116;
+    wire [7:0] _112 = 8'b00000001;
+    wire [7:0] _110 = 8'b00000010;
+    wire [7:0] _108 = 8'b00000011;
+    wire [7:0] _106 = 8'b00000100;
+    wire [7:0] _104 = 8'b00000101;
+    wire [7:0] _102 = 8'b00000110;
+    wire [7:0] _101 = 8'b00000000;
+    wire [31:0] _96 = 32'b00000000000011110100001001000000;
+    wire _97;
+    wire _98;
+    wire _99;
+    wire _92;
+    wire _93;
+    wire _94;
+    wire _95;
+    wire _100;
+    wire [7:0] _103;
+    wire [15:0] _86 = 16'b0000000000000000;
+    wire _87;
+    wire [3:0] _84 = 4'b0010;
+    wire _85;
+    wire _88;
+    wire [15:0] _80 = 16'b0000000000010000;
+    wire _81;
+    wire _82;
+    wire [15:0] _76 = 16'b0000000000000000;
+    wire [15:0] _75;
+    wire _77;
+    wire _78;
+    wire [3:0] _72 = 4'b0011;
+    wire _73;
+    wire [3:0] _70 = 4'b0001;
+    wire _71;
+    wire _74;
+    wire _79;
+    wire _83;
+    wire _89;
+    wire _90;
+    wire _67;
+    wire _68;
+    wire _69;
+    wire _91;
+    wire [7:0] _105;
+    wire [3:0] _61 = 4'b0000;
+    wire _62;
+    wire [3:0] _59 = 4'b0010;
+    wire _60;
+    wire _63;
+    wire [3:0] _55 = 4'b0001;
+    wire _56;
+    wire [3:0] _53 = 4'b0011;
+    wire _54;
+    wire _57;
+    wire [3:0] _50 = 4'b0000;
+    wire [3:0] _49;
+    wire _51;
+    wire [3:0] _47 = 4'b0001;
+    wire _48;
+    wire _52;
+    wire _58;
+    wire _64;
+    wire _65;
+    wire _45;
+    wire _46;
+    wire _66;
+    wire [7:0] _107;
+    wire [3:0] _40 = 4'b0010;
+    wire _41;
+    wire [3:0] _36 = 4'b0001;
+    wire _37;
+    wire [3:0] _34 = 4'b0011;
+    wire _35;
+    wire _38;
+    wire [3:0] _31 = 4'b0000;
+    wire [3:0] _30;
+    wire _32;
+    wire [3:0] _28 = 4'b0001;
+    wire _29;
+    wire _33;
+    wire _39;
+    wire _42;
+    wire _43;
+    wire _27;
+    wire _44;
+    wire [7:0] _109;
+    wire [3:0] _22 = 4'b0011;
+    wire _23;
+    wire [3:0] _19 = 4'b0010;
+    wire _20;
+    wire [3:0] _17 = 4'b0001;
+    wire [3:0] _16;
+    wire _18;
+    wire _21;
+    wire _24;
+    wire _25;
+    wire _26;
+    wire [7:0] _111;
+    wire [7:0] _13 = 8'b10100101;
+    wire [7:0] _12;
+    wire _14;
+    wire _15;
+    wire [7:0] _113;
+
+    /* logic */
+    assign _114 = _11 < _113;
+    assign _117 = ~ _64;
+    assign _118 = _116 & _117;
+    assign _119 = ~ _42;
+    assign _120 = _116 & _119;
+    assign _121 = ~ _98;
+    assign _122 = _116 & _121;
+    assign _123 = ~ _89;
+    assign _124 = _116 & _123;
+    assign _116 = _113 == _115;
+    assign _97 = _96 < w2;
+    assign _98 = ~ _97;
+    assign _99 = ~ _98;
+    assign _92 = _14 & _24;
+    assign _93 = _92 & _42;
+    assign _94 = _93 & _64;
+    assign _95 = _94 & _89;
+    assign _100 = _95 & _99;
+    assign _103 = _100 ? _102 : _101;
+    assign _87 = _75 == _86;
+    assign _85 = _16 == _84;
+    assign _88 = _85 & _87;
+    assign _81 = _80 < _75;
+    assign _82 = ~ _81;
+    assign _75 = w1[15:0];
+    assign _77 = _75 == _76;
+    assign _78 = ~ _77;
+    assign _73 = _16 == _72;
+    assign _71 = _16 == _70;
+    assign _74 = _71 | _73;
+    assign _79 = _74 & _78;
+    assign _83 = _79 & _82;
+    assign _89 = _83 | _88;
+    assign _90 = ~ _89;
+    assign _67 = _14 & _24;
+    assign _68 = _67 & _42;
+    assign _69 = _68 & _64;
+    assign _91 = _69 & _90;
+    assign _105 = _91 ? _104 : _103;
+    assign _62 = _49 == _61;
+    assign _60 = _16 == _59;
+    assign _63 = _60 & _62;
+    assign _56 = _49 == _55;
+    assign _54 = _16 == _53;
+    assign _57 = _54 & _56;
+    assign _49 = w0[15:12];
+    assign _51 = _49 == _50;
+    assign _48 = _16 == _47;
+    assign _52 = _48 & _51;
+    assign _58 = _52 | _57;
+    assign _64 = _58 | _63;
+    assign _65 = ~ _64;
+    assign _45 = _14 & _24;
+    assign _46 = _45 & _42;
+    assign _66 = _46 & _65;
+    assign _107 = _66 ? _106 : _105;
+    assign _41 = _16 == _40;
+    assign _37 = _30 == _36;
+    assign _35 = _16 == _34;
+    assign _38 = _35 & _37;
+    assign _30 = w0[19:16];
+    assign _32 = _30 == _31;
+    assign _29 = _16 == _28;
+    assign _33 = _29 & _32;
+    assign _39 = _33 | _38;
+    assign _42 = _39 | _41;
+    assign _43 = ~ _42;
+    assign _27 = _14 & _24;
+    assign _44 = _27 & _43;
+    assign _109 = _44 ? _108 : _107;
+    assign _23 = _16 == _22;
+    assign _20 = _16 == _19;
+    assign _16 = w0[23:20];
+    assign _18 = _16 == _17;
+    assign _21 = _18 | _20;
+    assign _24 = _21 | _23;
+    assign _25 = ~ _24;
+    assign _26 = _14 & _25;
+    assign _111 = _26 ? _110 : _109;
+    assign _12 = w0[31:24];
+    assign _14 = _12 == _13;
+    assign _15 = ~ _14;
+    assign _113 = _15 ? _112 : _111;
+
+    /* aliases */
+
+    /* output assignments */
+    assign status = _113;
+    assign pin_en = _116;
+    assign viol_len = _124;
+    assign viol_timeout = _122;
+    assign viol_proto = _120;
+    assign viol_endpoint = _118;
+    assign viol_code = _114;
+
+endmodule

@@ -1,0 +1,18 @@
+{
+  "name": "accept_08",
+  "kind": "xfer",
+  "txn_id": 4097,
+  "magic": 165,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 1,
+  "payload": "4145474953503121",
+  "rx": "524543562d4f4b21",
+  "expect_status": 0,
+  "expect_done": 8,
+  "expect_rx": "524543562d4f4b21",
+  "ready_cycle": 44931,
+  "rx_start": 49931,
+  "fifo_words": 5,
+  "result_words": 3
+}

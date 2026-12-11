@@ -1,0 +1,17 @@
+{
+  "name": "ping",
+  "kind": "ping",
+  "txn_id": 16385,
+  "magic": 165,
+  "proto": 0,
+  "endpoint": 0,
+  "op": 2,
+  "payload": "",
+  "expect_status": 0,
+  "expect_done": 0,
+  "expect_rx": null,
+  "ready_cycle": 0,
+  "rx_start": null,
+  "fifo_words": 3,
+  "result_words": 1
+}

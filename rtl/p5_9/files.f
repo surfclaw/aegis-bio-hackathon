@@ -1,0 +1,14 @@
+rtl/p5_9/third_party/pavona/prim_util_pkg.sv
+rtl/p5_9/third_party/pavona/prim_mubi_pkg.sv
+rtl/p5_9/third_party/pavona/prim_count_pkg.sv
+rtl/p5_9/third_party/pavona/prim_flop.sv
+rtl/p5_9/third_party/pavona/prim_buf.sv
+rtl/p5_9/third_party/pavona/prim_flop_2sync.sv
+rtl/p5_9/third_party/pavona/prim_rst_sync.sv
+rtl/p5_9/third_party/pavona/prim_count.sv
+rtl/p5_9/third_party/pavona/prim_fifo_sync_cnt.sv
+rtl/p5_9/third_party/pavona/prim_fifo_sync.sv
+rtl/p5_9/aegis_recovery_uart.v
+rtl/p5_9/aegis_recovery_spi.v
+rtl/p5_9/aegis_gate_chan.sv
+rtl/p5_9/aegis_gate.sv

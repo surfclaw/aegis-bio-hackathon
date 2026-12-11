@@ -1,0 +1,18 @@
+{
+  "name": "spi_reject_timeout",
+  "kind": "reject",
+  "txn_id": 8453,
+  "magic": 165,
+  "proto": 1,
+  "endpoint": 1,
+  "op": 3,
+  "payload": "",
+  "length_override": 4,
+  "timeout_override": 1000001,
+  "expect_status": 6,
+  "expect_done": 0,
+  "expect_rx": null,
+  "sck_pairs": [],
+  "run_cycles": 120000,
+  "result_words": 2
+}

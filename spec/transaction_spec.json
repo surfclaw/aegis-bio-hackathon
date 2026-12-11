@@ -1,0 +1,119 @@
+{
+  "spec_version": "1.1.0",
+  "description": "AEGIS-BIO transaction spec v1.1 — policy-bearing verified UART/SPI I/O fabric for Baochip BIO. Single source of truth; tools/gen_constants.py generates C/Python constants.",
+  "sim": {
+    "fclk_mhz": 70,
+    "core_hz": 7000000,
+    "note": "fclk=70MHz, core0 int divider 10 -> 7MHz instruction clock; 1 core clock = 10 fclk cycles",
+    "counter_domain": "aclk_counter (x31) increments on posedge aclk = fclk cycles (verified in bio_bdma.sv core_clk_count), NOT divided core clocks; all firmware deadlines/timeouts are in fclk ticks"
+  },
+  "uart": {
+    "baud": 125000,
+    "clocks_per_bit_core": 56,
+    "clocks_per_bit_fclk": 560,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "bit_order": "lsb_first",
+    "idle_level": 1,
+    "start_level": 0,
+    "timing_domain": "fclk ticks (aclk_counter)"
+  },
+  "spi": {
+    "mode": 0,
+    "cpol": 0,
+    "cpha": 0,
+    "bit_order": "msb_first",
+    "cs_polarity": "active_low",
+    "clocks_per_bit_fclk": 560,
+    "half_period_fclk": 280,
+    "sample_offset_fclk": 140,
+    "sample_note": "firmware samples MISO at SCK-rise + 140 fclk (middle of 280-fclk high phase); host holds each MISO bit until 35 fclk after the following SCK fall",
+    "timing_domain": "fclk ticks (aclk_counter)"
+  },
+  "magic": "0xA5",
+  "opcodes": {
+    "UART_XFER": 1,
+    "PING": 2,
+    "SPI_XFER": 3
+  },
+  "protocols": {
+    "UART": 0,
+    "SPI": 1
+  },
+  "endpoints": [
+    {
+      "id": 0,
+      "name": "uart0",
+      "tx_pin": 20,
+      "rx_pin": 19,
+      "ready_pin": 18,
+      "done_pin": 17,
+      "note": "endpoint 0 = UART0 (v1 allowlist)"
+    },
+    {
+      "id": 1,
+      "name": "spi0",
+      "sck_pin": 21,
+      "mosi_pin": 22,
+      "miso_pin": 23,
+      "cs_pin": 24,
+      "ready_pin": 18,
+      "done_pin": 17,
+      "note": "endpoint 1 = SPI0 master, mode 0, MSB-first, CS active-low; shares READY/DONE handshake pins with UART0 (one transaction per boot)"
+    }
+  ],
+  "limits": {
+    "max_len": 16,
+    "max_timeout_quanta": 1000000,
+    "fifo_depth": 8,
+    "header_words": 3,
+    "payload_words_max": 4
+  },
+  "status": {
+    "OK": 0,
+    "ERR_BAD_MAGIC": 1,
+    "ERR_BAD_OPCODE": 2,
+    "ERR_BAD_PROTOCOL": 3,
+    "ERR_BAD_ENDPOINT": 4,
+    "ERR_BAD_LENGTH": 5,
+    "ERR_BAD_TIMEOUT": 6,
+    "ERR_RX_TIMEOUT": 7,
+    "ERR_FRAMING": 8,
+    "ERR_NO_PAYLOAD": 9
+  },
+  "word_formats": {
+    "header_w0": "[31:24]=magic 0xA5, [23:20]=opcode, [19:16]=protocol, [15:12]=endpoint, [11:0]=reserved(0)",
+    "header_w1": "[31:16]=transaction_id, [15:0]=length_bytes",
+    "header_w2": "[31:0]=timeout_quanta (fclk ticks, aclk_counter domain; RX start-bit wait per byte)",
+    "payload": "ceil(length/4) words, byte i in bits [8*(i%4)+7 : 8*(i%4)], LSB-first; only for UART_XFER/SPI_XFER with 0<length<=max_len",
+    "result_data": "ceil(length/4) words, same packing; unreceived bytes = 0x00",
+    "result_status": "[31:16]=transaction_id, [15:8]=status_code, [7:0]=bytes_done"
+  },
+  "handshake": {
+    "ready_pin": "firmware drives high during RX phase (after TX done), low otherwise",
+    "done_pin": "firmware drives high after pushing all result words; stays high until next transaction header is popped",
+    "fifo": "bank 0, host->core = sfr_txf0, core->host = sfr_rxf0; firmware pops header(3)+payload, pushes data+status"
+  },
+  "policy": {
+    "enforcement": "compile-time table inside firmware binary (immutable per build); host policy model is advisory and must agree",
+    "rules_v1": [
+      "magic == 0xA5",
+      "opcode in {UART_XFER=1, PING=2, SPI_XFER=3}",
+      "protocol matches opcode: UART_XFER->UART(0), SPI_XFER->SPI(1); PING accepts any protocol field but endpoint must be 0",
+      "endpoint == 0 for UART_XFER, endpoint == 1 for SPI_XFER",
+      "1 <= length <= 16 for UART_XFER/SPI_XFER (PING length must be 0)",
+      "timeout_quanta <= 1000000 (bounds-checked; enforced per-byte only for UART RX)",
+      "uart params fixed: 125000 baud 8N1; spi params fixed: mode 0 MSB-first (not host-selectable in v1)"
+    ]
+  },
+  "unsupported_v1": [
+    "SPI modes 1/2/3, LSB-first, multi-slave CS, >16B transfers",
+    "UART parity / 7-bit / 2-stop variants",
+    "host-selectable baud / SPI mode (fixed in v1)",
+    "SPI slave mode (BIO is SPI master only in v1)",
+    "UART TX-then-RX phased transfer (UART half-duplex; SPI_XFER is full-duplex)",
+    "multi-core (core 0 only in v1)",
+    "multiple transactions per firmware boot (v1 firmware processes exactly one transaction per boot, then idles; host sends one batch per sim run)"
+  ]
+}
