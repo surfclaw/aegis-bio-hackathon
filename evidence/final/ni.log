@@ -1,0 +1,6 @@
+NI N1_rejected_payload_noninterference  PASS same public inputs, different rejected payload -> identical outputs+timing
+NI N1b_rejected_badproto_noninterference PASS bad-protocol reject: payload invisible
+NI N2_accepted_payload_sanctioned_flow  PASS ctrl_equal=1 ctrl_tr_equal=1 txdiff=20 txlvl_only=1 resA0=5a5a5a5a endA=2 endB=2
+NI N3_negative_control_detects_flow     PASS different public input -> comparator reports difference (non-vacuous)
+NI_TOTAL fails=0 verdict=PASS
+NOTE scope: host-model combinational+sequential flow on pin/result/fifo/time channels; sanctioned disclosures (status code class, payload echo on accepted transfers) are explicit. Not a board-level or power/EM side-channel claim.

@@ -1,0 +1,4 @@
+SAT SAT1_outfifo_256_saturation          PASS end=2 pushed_retained=256 correct_order=1 viol=0 budget_end=0
+SAT SAT2_post_saturation_accept          PASS end=2 res=1 txn=4242 st=0 viol=0
+SAT_TOTAL fails=0 verdict=PASS
+NOTE model artifact: real BIO FIFO blocks when full; this model drops. Blocking-semantics backpressure evidence: judge-demo sentinel S3/S4 in bio-sim.

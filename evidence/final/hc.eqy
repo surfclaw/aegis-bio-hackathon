@@ -1,0 +1,11 @@
+[gold]
+read_verilog -sv <REPO>/rtl-ref/policy_fsm.v
+prep -top policy_fsm
+
+[gate]
+read_verilog <REPO>/rtl-ref/aegis_policy_hardcaml.v
+rename aegis_policy policy_fsm
+prep -top policy_fsm
+
+[strategy simple]
+use sat

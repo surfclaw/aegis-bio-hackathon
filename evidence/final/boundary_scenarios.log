@@ -1,0 +1,8 @@
+SCEN R1_bad_magic_fail_closed           PASS end=1 results=1 st=1 viol=0
+SCEN R1b_reject_then_ping_accepted      PASS end=2 results=2 st0=2 st1=0 viol=0
+SCEN R2_fifo_depth8_two_txns            PASS end=2 results=4 ping_st=0 xfer_st=0 echo0=a4a3a2a1 viol=0
+SCEN R4_cancel_during_transfer          PASS end=2 results=2 xfer_st=10 done=0 viol=0
+SCEN R5_cancel_pulse_then_accept        PASS end=2 results=1 st=0 viol=0
+SCEN S1_rxtimeout_then_restart          PASS rc1=2 xfer_st=7 rc2=2 ping_st=0 viol=0
+SCEN_TOTAL fails=0 verdict=PASS
+NOTE: out-fifo saturation (256 entries) unreachable in one harness run; in-fifo overflow truncation is a host-model artifact. Backpressure evidence: judge-demo sentinel S3/S4 in bio-sim. Stalled clock / multi-wrap / multicore isolation: existing RTL+bio-sim evidence, not rerun here.

@@ -1,0 +1,61 @@
+EQY  3:55:13 [hc] read_gold: starting process "yosys -ql hc/gold.log hc/gold.ys"
+EQY  3:55:13 [hc] read_gold: finished (returncode=0)
+EQY  3:55:13 [hc] read_gate: starting process "yosys -ql hc/gate.log hc/gate.ys"
+EQY  3:55:13 [hc] read_gate: finished (returncode=0)
+EQY  3:55:13 [hc] combine: starting process "yosys -ql hc/combine.log hc/combine.ys"
+EQY  3:55:13 [hc] combine: finished (returncode=0)
+EQY  3:55:13 [hc] partition: starting process "cd hc; yosys -ql partition.log partition.ys"
+EQY  3:55:13 [hc] partition: finished (returncode=0)
+EQY  3:55:13 [hc] run: starting process "make -C hc -f strategies.mk"
+EQY  3:55:13 [hc] run: make: Entering directory '<REPO>/experiments/p5_20/hcrtl/hc'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.pin_en'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.pin_en' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.0'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.0' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.1'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.1' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.2'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.2' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.3'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.3' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.4'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.4' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.5'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.5' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.6'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.6' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.status.7'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.status.7' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.viol_code'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.viol_code' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.viol_endpoint'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.viol_endpoint' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.viol_len'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.viol_len' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.viol_proto'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.viol_proto' using strategy 'simple'
+EQY  3:55:13 [hc] run: Running strategy 'simple' on 'policy_fsm.viol_timeout'..
+EQY  3:55:13 [hc] run: Proved equivalence of partition 'policy_fsm.viol_timeout' using strategy 'simple'
+EQY  3:55:13 [hc] run: make -f strategies.mk summary
+EQY  3:55:13 [hc] run: make[1]: Entering directory '<REPO>/experiments/p5_20/hcrtl/hc'
+EQY  3:55:13 [hc] run: make[1]: Leaving directory '<REPO>/experiments/p5_20/hcrtl/hc'
+EQY  3:55:13 [hc] run: make: Leaving directory '<REPO>/experiments/p5_20/hcrtl/hc'
+EQY  3:55:13 [hc] run: finished (returncode=0)
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.viol_timeout
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.viol_proto
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.viol_len
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.viol_endpoint
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.viol_code
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.7
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.6
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.5
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.4
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.3
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.2
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.1
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.status.0
+EQY  3:55:13 [hc] Successfully proved equivalence of partition policy_fsm.pin_en
+EQY  3:55:13 [hc] Successfully proved designs equivalent
+EQY  3:55:13 [hc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+EQY  3:55:13 [hc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+EQY  3:55:13 [hc] DONE (PASS, rc=0)
