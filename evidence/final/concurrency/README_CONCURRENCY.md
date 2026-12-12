@@ -10,10 +10,27 @@ whole-firmware or whole-RTL verification is made here.
 |---|---|---|
 | SPIN deterministic-scenario model | EXHAUSTIVE: 1,296 states, depth 66, 0 errors (fail-closed assertion + deadlock-free quiescence) | scripted host scenario: bad magic, oversize length, accept, cancel, reset, re-accept; worker/policy logic unchanged |
 | SPIN nondeterministic model | NOT exhaustive on this host (>1.2e8 states memory-bound); bitstate supertrace COMPLETED: 30,628,045 states stored, 0 errors — PARTIAL coverage, not a proof | host + UART/SPI workers + sentinel, FIFO channels, cancel/reset |
-| TLA+/TLC lifecycle model | COMPLETE: 6,481 generated / 1,080 distinct states, no error. Safety: TypeOK, FailClosed, FifoBound. Liveness: EventualService + TransferProgress + CancelTerminates + ServiceResumes | lifecycle abstraction; weak fairness WF(Validate/Complete/DrainResult) — permanent clock stop is outside the model |
+| TLA+/TLC lifecycle model | COMPLETE: 6,481 generated / 1,080 distinct states, no error. Safety: TypeOK, FailClosed, FifoBound. Liveness: TransferProgress + CancelTerminates + ServiceResumes | lifecycle abstraction; weak fairness WF(Validate/Complete/DrainResult) — permanent clock stop is outside the model |
+| TLA+/TLC request-tracking model (AegisReqFair) | COMPLETE: 457 generated / 144 distinct states, no error. AcceptedTerminates + NoPerpetualPending + RejectedRetires + FifoDrains, with completion/cancel/rejection/reset as DISTINCT termination kinds | per-request weak fairness per id; abstraction only, not an implementation guarantee |
 | Fairness dependence (negative control) | WF(Complete) removed ⇒ TransferProgress VIOLATED with concrete counterexample | proves liveness genuinely depends on stated fairness |
 | Leak negative controls | SPIN mutation fires at depth 9/53; TLC mutation violates FailClosed in 26 states; cobra rule fires at exact injected line | non-vacuous controls throughout |
 | bitwuzla third-solver cross-check | policy accept equivalence UNSAT both directions; 30-bit modular exactness UNSAT; wrap-hazard control SAT | same QF_BV encodings as Z3/cvc5 |
+
+### Honesty notes
+
+- `EventualService == <>(pendV + pendI = 0)` is PARTIALLY VACUOUS as written:
+  the counters are zero in the initial state, so it never forces any request
+  to be processed. It is retained for the record; the request-tracking model
+  carries the actual per-request liveness evidence. Antecedent reachability
+  of all liveness properties was confirmed by probe invariants
+  (NeverAccepted/NeverCompleted/NeverRejected/NeverCancelled — each violated
+  as intended), and mutant M1 (completion removed) violates
+  AcceptedTerminates even under full fairness.
+- Fairness granularity matters: with weak fairness over the action FAMILY
+  (`\E id: Complete(id)`), a specific request can starve while others cycle
+  (counterexample preserved in tlc_familywf.log). Per-ID weak fairness
+  excludes starvation; this is a property of the abstract model's fairness
+  assumptions, not a firmware defect.
 
 ## Memory-efficiency measurements (same model, same depth cap, median of 3 runs, 60 s each)
 
@@ -55,8 +72,14 @@ NOT a C-to-RTL refinement proof.
 ## Reproduction
 
 - `spin -a aegis_spin_det.pml && cc -O2 -o pan pan.c && ./pan -n` — exhaustive scenario check
-- `./pan -DBITSTATE build` variant: bitstate partial coverage
+- bitstate PARTIAL coverage: `spin -a aegis_spin_small.pml && cc -O2 -DBITSTATE -o pan_b pan.c && ./pan_b -w26`
+  (`-DBITSTATE` is a COMPILE-TIME flag for the C compiler, not a pan runtime
+  option; `-DCOLLAPSE` likewise. Compression never changes the coverage class
+  of the exploration mode: COLLAPSE-exhaustive remains exhaustive, bitstate
+  remains partial.)
 - `java -jar tla2tools.jar -config AegisTxn.cfg AegisTxn.tla` — TLC lifecycle verification
+- `java -jar tla2tools.jar -config AegisReqMain.cfg AegisReqFair.tla` — request-level liveness (144 distinct states, no error)
+- same config on `AegisReq.tla` (family-level fairness) or `AegisReqM1.tla` (completion removed) — negative controls, each with counterexample traces
 - `bitwuzla bw_policy.smt2` etc. — SMT cross-checks
 - `python3 cobra_rule.py sw/aegis12_uart/main.c sw/aegis12_spi/main.c` — structural rules
 
