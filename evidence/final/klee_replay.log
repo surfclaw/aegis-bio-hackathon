@@ -1,0 +1,3 @@
+res[0]=00010500
+res[1]=11110100
+REPLAY len_field=68 end=1 nres=2 status_code=5 verdict=PASS_REJECTED_BY_CHAMPION

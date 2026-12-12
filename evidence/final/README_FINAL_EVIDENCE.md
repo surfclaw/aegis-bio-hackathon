@@ -21,7 +21,7 @@ extended verification evidence.)
 | 1,851,510 automated test inputs executed, 0 champion violations | `VERIFICATION_ECOSYSTEM.md`, fuzz logs under `verification/` | host-model fuzzing, not board execution; counts include repeated randomized inputs |
 | Firmware line coverage 97.76% (gcov, v1.2 UART) | `VERIFICATION_ECOSYSTEM.md` | host model; cancel-path coverage required a harness fix (fixed and recorded) |
 | 8 local policy contracts PROVED UNSAT over full 2^96 input space | `verification/formal/hardcaml/prove_policy.ml`, `VERIFICATION_ECOSYSTEM.md` | local contracts on the Hardcaml reference model only; NOT a whole-system security proof |
-| Combinational equivalence of Hardcaml reference and production policy RTL: EQY PROVED | `eqy_pass.log`, `hc.eqy` | combinational policy function only; sequential/gate-level equivalence NOT proven |
+| Combinational equivalence of the Hardcaml-generated RTL emission and the Verilog policy reference model (`rtl-ref/policy_fsm.v`): EQY PROVED over the full 2^96 input space | `eqy_pass.log`, `hc.eqy` | combinational policy decision function only — NOT the whole production BIO RTL, NOT the ASIC netlist, NOT the C firmware; sequential and gate-level equivalence NOT proven |
 | 200,000 differential vectors, 0 divergences (RTL reference vs Hardcaml emission) | `diffsim.log`, `mt.v`, `diffmain.cpp` | simulation cross-check, distinct from the formal proof |
 | Relational noninterference: rejected-request payloads produce bitwise-identical observables (4/4) | `ni.log`, `verification/fuzz/host/ni_main.c` | per-scenario deterministic executions; sanctioned disclosures (status class, accepted-transfer payload on TX) are explicit; NOT a formal proof over all payloads; UART host-model scope only |
 | Output FIFO 256 saturation + post-saturation acceptance (2/2) | `sat.log`, `verification/fuzz/host/sat_main.c` | host model drops beyond 256; real BIO FIFO blocks — semantics difference recorded |
@@ -40,9 +40,30 @@ extended verification evidence.)
 - Cold reproduction was performed in an isolated environment on the SAME host —
   not an independent machine (`CLEAN_MACHINE_NOT_RUN`).
 - Real board / FPGA / silicon validation: NOT_RUN.
+
+## Post-release additions: symbolic execution, independent SMT, lint, packaging
+
+- KLEE symbolic execution of the policy-validation MODEL (extracted mirror of
+  the firmware decision chain): 18/18 paths complete, 99.66% instruction
+  coverage — model scope only, not the firmware binary. The negative control
+  (a mutant with the length upper bound removed) produced a concrete
+  counterexample (magic-valid UART request, length 17), which was replayed
+  against the REAL compiled champion firmware through the standard harness:
+  the champion rejected it with status 5. See `klee_run.log`,
+  `klee_replay.log`, `policy_klee.c`.
+- cvc5 (independent SMT solver, QF_BV encoding of the same invariant):
+  UNSAT — corroborates the Hardcaml Verify proofs with a different solver
+  stack; weakened negative control is SAT as expected. See `policy.smt2`,
+  `policy_neg.smt2`.
+- Static analysis sweeps (Clang analyzer + cppcheck) reported zero findings
+  on the champion firmware and harnesses: `STATIC_ANALYSIS.md`.
+- Verible lint of the production gate RTL: zero findings; reference models
+  style-only. FuseSoC CAPI2 core (`aegis-policy.core`) executed end-to-end
+  with a Verilator lint target; SiliconCompiler lintflow 0/0; PeakRDL
+  interface metadata model elaborated (`peakrdl_model.rdl`).
 - A manual yosys miter flow produced a false FAIL whose counterexample model
-  was internally inconsistent; it is preserved and diagnosed in `eq1.log`
-  rather than deleted.
+  was internally inconsistent; it is preserved and diagnosed in the private
+  evidence archive rather than deleted.
 - The mutation-kill statistics have three values in historical documents
   (176/199 frozen, 177/199 augmented with the mutation-9 witness);
   `MCY_SURVIVOR_ANALYSIS.md` reconciles them against the raw database.

@@ -1,0 +1,16 @@
+CAPI=2:
+name: surfclaw:aegis-bio:policy-ref:1.0
+description: AEGIS-BIO policy reference model (combinational decision function)
+filesets:
+  rtl:
+    files:
+      - policy_fsm.v
+    file_type: verilogSource
+targets:
+  lint:
+    filesets: [rtl]
+    toplevel: [policy_fsm]
+    default_tool: verilator
+    tools:
+      verilator:
+        mode: lint-only

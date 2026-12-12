@@ -1,0 +1,22 @@
+// SystemRDL model of the ACTUAL firmware-visible request/result interface
+// (FIFO word layout, not memory-mapped registers — modeled as a register
+// file purely for metadata capture; no hardware change implied).
+addrmap aegis_bio_policy_iface {
+    reg {
+        field { sw = r; hw = w; } magic[8];      // w0[31:24]
+        field { sw = r; hw = w; } opcode[4];     // w0[23:20]
+        field { sw = r; hw = w; } proto[4];      // w0[19:16]
+        field { sw = r; hw = w; } endpoint[4];   // w0[15:12]
+    } request_w0 @0x0;
+    reg {
+        field { sw = r; hw = w; } txn_id[16];    // w1[31:16]
+        field { sw = r; hw = w; } length[16];    // w1[15:0]
+    } request_w1 @0x4;
+    reg {
+        field { sw = r; hw = w; } timeout_quanta[32];  // w2
+    } request_w2 @0x8;
+    reg {
+        field { sw = r; hw = w; } txn_echo[16];
+        field { sw = r; hw = w; } status[8];     // 7 declared codes
+    } status_word @0xC;
+};
